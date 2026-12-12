@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+for (const file of ['src/main.mjs', 'src/bot.mjs', 'src/content.mjs', 'src/store.mjs', 'src/api.mjs', '.env.example', 'README.md', 'package.json']) assert.ok(existsSync(file), file);
+const result = spawnSync(process.execPath, ['src/main.mjs'], { encoding: 'utf8', env: { ...process.env, BOT_TOKEN: '' } });
+assert.equal(result.status, 1); assert.match(result.stderr, /BOT_TOKEN/);
+const readme = readFileSync('README.md', 'utf8');
+for (const phrase of ['npm start', 'npm test', 'Node.js', 'data/state.json', 'токена']) assert.ok(readme.includes(phrase), phrase);
+assert.equal(JSON.parse(readFileSync('package.json', 'utf8')).scripts.start, 'node src/main.mjs');
+console.log('DELIVERY VERIFIED');

@@ -1,0 +1,27 @@
+[Unit]
+Description=Phone balance Telegram bot (@AntiScrollCatBot)
+Wants=network-online.target
+After=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=phone-bot
+Group=phone-bot
+WorkingDirectory=/opt/phone-bot
+EnvironmentFile=/etc/phone-bot.env
+ExecStart=/usr/bin/node /opt/phone-bot/src/main.mjs
+Restart=always
+RestartSec=5
+TimeoutStopSec=55
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/phone-bot
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

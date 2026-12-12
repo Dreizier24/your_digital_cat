@@ -1,0 +1,20 @@
+{
+  "name": "phone-balance-bot",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.20.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "test": "node --test",
+    "proxy:check": "node scripts/check-proxy.mjs"
+  },
+  "dependencies": {
+    "https-proxy-agent": "^7.0.6",
+    "socks-proxy-agent": "^8.0.5",
+    "node-fetch": "^3.3.2",
+    "dotenv": "^16.6.1"
+  }
+}
